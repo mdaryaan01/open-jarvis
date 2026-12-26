@@ -14,11 +14,11 @@ class JarvisAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
-        
+
         val info = AccessibilityServiceInfo().apply {
-            eventTypes = AccessibilityEvent.TYPE_ALL_MASK
+            eventTypes = AccessibilityEvent.TYPES_ALL_MASK
             feedbackType = AccessibilityServiceInfo.FEEDBACK_GENERIC
-            flags = AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS or 
+            flags = AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS or
                    AccessibilityServiceInfo.FLAG_REQUEST_ENHANCED_WEB_ACCESSIBILITY
             notificationTimeout = 100
         }
@@ -49,10 +49,10 @@ class JarvisAccessibilityService : AccessibilityService() {
         val intent = Intent(Intent.ACTION_MAIN, null).apply {
             addCategory(Intent.CATEGORY_LAUNCHER)
         }
-        
+
         val apps = pm.queryIntentActivities(intent, 0)
         val normalizedLabel = label.lowercase()
-        
+
         for (app in apps) {
             val appLabel = app.loadLabel(pm).toString().lowercase()
             if (appLabel.contains(normalizedLabel) || normalizedLabel.contains(appLabel)) {
@@ -98,22 +98,22 @@ class JarvisAccessibilityService : AccessibilityService() {
 
     private fun findNodeByText(root: AccessibilityNodeInfo, text: String): AccessibilityNodeInfo? {
         val normalizedText = text.lowercase()
-        
+
         val queue = ArrayDeque<AccessibilityNodeInfo>()
         queue.add(root)
-        
+
         while (queue.isNotEmpty()) {
             val node = queue.removeFirst()
-            
+
             val nodeText = node.text?.toString()?.lowercase()
             val contentDesc = node.contentDescription?.toString()?.lowercase()
-            
+
             if (nodeText?.contains(normalizedText) == true || contentDesc?.contains(normalizedText) == true) {
                 if (node.isClickable && node.isVisibleToUser) {
                     return node
                 }
             }
-            
+
             for (i in 0 until node.childCount) {
                 node.getChild(i)?.let { child ->
                     queue.add(child)
@@ -121,7 +121,7 @@ class JarvisAccessibilityService : AccessibilityService() {
             }
             node.recycle()
         }
-        
+
         return null
     }
 
