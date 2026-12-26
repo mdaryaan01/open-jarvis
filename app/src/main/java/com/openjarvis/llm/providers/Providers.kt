@@ -236,8 +236,8 @@ class OpenAIProvider(
 }
 
 class OllamaProvider(
-    private val baseUrl: String,
-    private val model: String = "llama3"
+    override val baseUrl: String,
+    override val baseUrl: String = "llama3"
 ) : LLMProvider {
     
     override val name: String = "Ollama"
