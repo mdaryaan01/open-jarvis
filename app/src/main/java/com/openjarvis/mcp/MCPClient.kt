@@ -1,8 +1,8 @@
 package com.openjarvis.mcp
 
 import com.openjarvis.llm.HttpClient
-import kotlin.coroutines.Dispatchers
-import kotlin.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
