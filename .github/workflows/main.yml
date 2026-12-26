@@ -25,7 +25,7 @@ jobs:
           gradle-version: '8.10.2'
 
       - name: Build with Gradle
-        run: gradle assembleDebug -Pandroid.useAndroidX=true
+        run: gradle assembleDebug -Pandroid.useAndroidX=true -Dorg.gradle.jvmargs="-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8" -Dorg.gradle.workers.max=2
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
