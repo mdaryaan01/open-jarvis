@@ -35,6 +35,9 @@ import com.openjarvis.graphify.nodes.AppNode
 import com.openjarvis.graphify.nodes.TaskNode
 import com.openjarvis.ui.theme.VoidColor
 import kotlinx.coroutines.delay
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.text.withStyle
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
