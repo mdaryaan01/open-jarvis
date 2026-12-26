@@ -22,8 +22,8 @@ jobs:
       - name: Accept Android SDK licenses and configure properties
         run: |
           echo "sdk.dir=$ANDROID_HOME" > local.properties
-          echo "android.useAndroidX=true" > gradle.properties
-          echo "android.enableJetifier=true" >> gradle.properties
+          echo "org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" > gradle.properties
+          echo "android.useAndroidX=true" >> gradle.properties
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Add missing Material Components dependency
@@ -36,7 +36,7 @@ jobs:
           gradle-version: '8.7'
 
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace --no-daemon
+        run: gradle assembleDebug --no-daemon --stacktrace 2>&1 | grep -Ev '^[[:space:]]+at (org\.gradle\.|java\.base/)'
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
