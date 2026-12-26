@@ -26,6 +26,10 @@ jobs:
           echo "android.enableJetifier=true" >> gradle.properties
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
+      - name: Add missing Material Components dependency
+        run: |
+          printf "\ndependencies {\n    implementation 'com.google.android.material:material:1.11.0'\n}\n" >> app/build.gradle
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
