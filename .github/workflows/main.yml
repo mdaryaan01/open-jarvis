@@ -17,9 +17,11 @@ jobs:
         uses: android-actions/setup-android@v3
       - name: Build Debug APK
         run: |
-          PROJECT_DIR=$(find . -maxdepth 3 -name "settings.gradle*" -printf '%h\n' | head -n 1)
-          echo "Found Android project in: $PROJECT_DIR"
+          ls -la
+          PROJECT_DIR=$(find . -maxdepth 3 \( -name "settings.gradle*" -o -name "build.gradle*" \) -printf '%h\n' | sort -u | head -n 1)
+          echo "Target dir: $PROJECT_DIR"
           cd "$PROJECT_DIR"
+          ls -la
           if [ ! -f "./gradlew" ]; then
             gradle wrapper
           fi
@@ -30,4 +32,3 @@ jobs:
         with:
           name: open-jarvis-apk
           path: "**/build/outputs/apk/debug/*.apk"
-
