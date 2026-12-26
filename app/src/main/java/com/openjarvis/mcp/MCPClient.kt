@@ -43,11 +43,13 @@ class MCPClient(
                 val tools = mutableListOf<MCPTool>()
                 for (i in 0 until toolsArray.length()) {
                     val tool = toolsArray.getJSONObject(i)
-                    tools.add(MCPTool(
-                        name = tool.getString("name"),
-                        description = tool.optString("description", ""),
-                        inputSchema = tool.optJSONObject("inputSchema")
-                    ))
+                    tools.add(
+                        MCPTool(
+                            name = tool.getString("name"),
+                            description = tool.optString("description", ""),
+                            inputSchema = tool.optJSONObject("inputSchema")
+                        )
+                    )
                 }
                 availableTools = tools
                 isConnected = true
@@ -66,6 +68,7 @@ class MCPClient(
         availableTools = emptyList()
     }
 
+    @JvmName("checkIsConnected")
     fun isConnected(): Boolean = isConnected
 
     fun getToolCount(): Int = availableTools.size
@@ -90,8 +93,7 @@ class MCPClient(
                     put("name", toolName)
                     put("arguments", arguments)
                 })
-            }
-            .toString()
+            }.toString()
 
             val request = Request.Builder()
                 .url(server.url)
@@ -127,7 +129,7 @@ data class MCPServer(
     val id: String,
     val name: String,
     val url: String,
-    val apikey: String? = null,
+    val apiKey: String? = null,
     val enabled: Boolean = true
 )
 
@@ -136,3 +138,4 @@ data class MCPTool(
     val description: String,
     val inputSchema: JSONObject? = null
 )
+
